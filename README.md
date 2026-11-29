@@ -15,6 +15,17 @@ Evaluation: accuracy, precision, recall, F1-score (per class and overall), and c
 
 Built with Python, Pandas, NumPy, Scikit-learn, Matplotlib, and Seaborn.
 
+## Results
+All models were tuned with stratified 5-fold cross-validation on the training set (macro F1) and evaluated once on a held-out test set of 418 records.
+
+| Setting | Best model | Test accuracy | Test macro F1 |
+|---|---|---|---|
+| All features | XGBoost | 0.955 | 0.953 |
+| Without Height and Weight | Random Forest | 0.844 | 0.841 |
+| Most-frequent-class baseline | — | 0.17 | 0.04 |
+
+Because the obesity labels are derived from BMI, height, and weight drive most of the accuracy. Using only lifestyle and demographic features, the best model still reaches 0.84 macro F1. The most important of those features are Gender, Age, and vegetable consumption.
+
 ## Limitations
 Most of the dataset is synthetic, and it covers only three countries, so results may not generalize. This project only predicts obesity categories. It does not show that any habit causes obesity.
 
