@@ -10,7 +10,7 @@ Obesity is a complex, chronic disease defined by abnormal or excessive body fat 
 
 ## Approach 
 Preprocessing: categorical encoding, feature scaling, and a stratified train/test split
-Models: Logistic Regression, Decision Tree, Random Forest, SVM/XGBoost
+Models: Logistic Regression, Decision Tree, Random Forest, SVM, XGBoost (all tuned)
 Evaluation: accuracy, precision, recall, F1-score (per class and overall), and confusion matrices
 
 Built with Python, Pandas, NumPy, Scikit-learn, Matplotlib, and Seaborn.
