@@ -13,7 +13,68 @@ Preprocessing: categorical encoding, feature scaling, and a stratified train/tes
 Models: Logistic Regression, Decision Tree, Random Forest, SVM, XGBoost (all tuned)
 Evaluation: accuracy, precision, recall, F1-score (per class and overall), and confusion matrices
 
-Built with Python, Pandas, NumPy, Scikit-learn, Matplotlib, and Seaborn.
+Built with Python, Pandas, NumPy, Scikit-learn, XGBoost, Matplotlib, and Seaborn.
+
+## Repository Contents
+| File | Description |
+|---|---|
+| `Obesity_Data_Analysis.ipynb` | Main notebook: data cleaning, EDA, baseline models, tuning, Height/Weight experiment, and final test evaluation |
+| `ObesityDataSet_raw_and_data_sinthetic.csv` | UCI dataset (2,111 rows, 17 columns) |
+| `requirements.txt` | Python packages needed to run the notebook |
+| `figures/` | Figures and result tables saved by the notebook (the notebook writes into this folder, so keep it) |
+
+## How to Run
+
+The notebook takes about 4 minutes to run from start to finish (most of the time is hyperparameter tuning). All random steps use `random_state=42`, so the results are reproducible.
+
+### Option 1: Run locally
+Requires Python 3.10 or newer (tested with Python 3.14, scikit-learn 1.8, and XGBoost 3.4).
+
+1. Clone the repository and enter the folder:
+   ```bash
+   git clone https://github.com/SoumayaTmane/MachineLearning-Project.git
+   cd MachineLearning-Project
+   ```
+2. (Optional) Create and activate a virtual environment:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate        # Windows: .venv\Scripts\activate
+   ```
+3. Install the requirements:
+   ```bash
+   pip install -r requirements.txt
+   ```
+   On macOS, XGBoost also needs the OpenMP runtime: `brew install libomp`.
+4. Start Jupyter and open the notebook:
+   ```bash
+   jupyter notebook Obesity_Data_Analysis.ipynb
+   ```
+5. Run all cells in order (**Kernel → Restart & Run All**).
+
+### Option 2: Run in Google Colab
+1. Open https://colab.research.google.com, choose **File → Open notebook → GitHub**, paste the repository URL, and open `Obesity_Data_Analysis.ipynb`.
+2. Add a new cell at the very top and run it. It downloads the dataset and the `figures/` folder that the notebook needs:
+   ```python
+   !git clone https://github.com/SoumayaTmane/MachineLearning-Project.git
+   %cd MachineLearning-Project
+   !pip install -q -r requirements.txt
+   ```
+3. Choose **Runtime → Run all**.
+
+### Expected Output
+The notebook prints the cross-validation and test results and saves these files in `figures/`:
+`project_workflow.png`, `tuning_default_vs_tuned.png`, `height_weight_experiment.png`, `final_confusion_matrices.png`, `permutation_importance_lifestyle.png`, and `final_test_results.csv`.
+
+The final summary cell should print:
+```
+Best (all features): XGBoost  test acc 0.955, test F1 0.953
+Best (no H/W):       Random Forest  test acc 0.844, test F1 0.841
+```
+
+### Troubleshooting
+- `FileNotFoundError: figures/...`: run the notebook from the repository folder, which contains the `figures/` folder (or create it with `mkdir figures`).
+- `XGBoostError: ... libomp.dylib could not be loaded` (macOS): run `brew install libomp`.
+- `FileNotFoundError` for the CSV: make sure `ObesityDataSet_raw_and_data_sinthetic.csv` is in the same folder as the notebook.
 
 ## Results
 All models were tuned with stratified 5-fold cross-validation on the training set (macro F1) and evaluated once on a held-out test set of 418 records.
